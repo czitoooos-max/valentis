@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Dla Weroniki ❤️</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #ffe6e6;
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            margin: 0;
+            overflow: hidden;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            width: 85%;
+            max-width: 400px;
+            z-index: 10;
+        }
+        h1 { color: #ff4d4d; font-size: 24px; padding: 0 10px; }
+        .buttons { 
+            margin-top: 30px; 
+            display: flex; 
+            justify-content: center; 
+            gap: 20px;
+            min-height: 100px;
+        }
+        button {
+            padding: 15px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        #yes { background-color: #ff4d4d; color: white; position: relative; z-index: 20; }
+        #no { 
+            background-color: #ccc; 
+            color: white; 
+            position: fixed; 
+            transition: all 0.3s ease; /* Płynny skok */
+            z-index: 15;
+        }
+        #message { display: none; margin-top: 20px; }
+        .dog-gif { width: 100%; border-radius: 15px; margin-top: 15px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 id="question">Weronika, czy będziesz moją Walentynką? ❤️</h1>
+        <div class="buttons" id="button-group">
+            <button id="yes" onclick="answerYes()">TAK</button>
+            <button id="no">NIE</button>
+        </div>
+        <div id="message">
+            <h2>Wiedziałem! 😍 Do zobaczenia Weronika! ❤️</h2>
+            <img src="https://media.giphy.com" alt="Słodkie pieski" class="dog-gif">
+        </div>
+    </div>
+
+    <script>
+        const btnNo = document.getElementById('no');
+        let intervalId;
+
+        // Funkcja losująca pozycję
+        function jump() {
+            const maxX = window.innerWidth - btnNo.offsetWidth;
+            const maxY = window.innerHeight - btnNo.offsetHeight;
+
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+
+            btnNo.style.left = randomX + 'px';
+            btnNo.style.top = randomY + 'px';
+        }
+
+        // Przycisk zaczyna skakać sam z siebie co 500ms
+        intervalId = setInterval(jump, 500);
+
+        // Dodatkowo ucieka przy próbie dotknięcia (na wszelki wypadek)
+        btnNo.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            jump();
+        });
+
+        function answerYes() {
+            clearInterval(intervalId); // Zatrzymujemy skakanie
+            document.getElementById('message').style.display = 'block';
+            document.getElementById('button-group').style.display = 'none';
+            document.getElementById('question').innerText = "Hura!";
+            btnNo.style.display = 'none';
+        }
+    </script>
+</body>
+</html>
